@@ -83,11 +83,13 @@ fn windows_cache_ratio_keeps_driver_cache_when_truncated() {
     const MIB: u64 = 1 << 20;
     assert!(windows_cache_healthy(0, 0));
     assert!(windows_cache_healthy(10 * MIB, 511 * MIB));
-    assert!(!windows_cache_healthy(298 * MIB, 3715 * MIB));
+    // (A whole one, after a complete preparation of 121,211 pipelines.)
+    assert!(windows_cache_healthy(342 * MIB, 3788 * MIB));
     assert!(windows_cache_healthy(1500 * MIB, 3715 * MIB));
+    assert!(!windows_cache_healthy(60 * MIB, 3715 * MIB));
     let code = 4000 * MIB;
-    assert!(windows_cache_healthy(code / 4, code));
-    assert!(!windows_cache_healthy(code / 4 - 1, code));
+    assert!(windows_cache_healthy(code / WHOLE_CACHE_PART, code));
+    assert!(!windows_cache_healthy(code / WHOLE_CACHE_PART - 1, code));
 }
 
 #[test]
