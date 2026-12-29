@@ -1137,6 +1137,14 @@ fn follow() {
     }
 }
 
+/// How long the card works on a frame lately, less what it stands without work (none: nobody follows it).
+pub(super) fn worked() -> Option<Duration> {
+    if super::reflex::now() == 0 {
+        return None;
+    }
+    middle(&hold().works).map(|us| Duration::from_micros(us.max(0) as u64))
+}
+
 /// The log's line of what was counted since the last.
 pub(super) fn line() -> Option<String> {
     let mut hold = hold();

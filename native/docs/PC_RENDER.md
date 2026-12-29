@@ -86,7 +86,8 @@ wait is not slept, but only as much of it as Windows was late with the last ones
 at 60 a second: what is as short as that is as short as the player's frame rate (`LARP_FRAME_RATE`) says.
 
 `sync_interval` sets the title's frame interval when its cap is zero. In `refresh.rs`, `LARP_VSYNC=1` waits for one refresh per present, and
-`pace` keeps each frame of the world for the same number of refreshes. With VSync and a rate that is a whole part of the screen's (30 at 60, 60 at 120, 40 at
+`pace` keeps each frame of the world for the same number of refreshes; `auto` does it only where it costs less than an eighth of the frames, and lets them
+go as soon as the card has time to spare. With VSync and a rate that is a whole part of the screen's (30 at 60, 60 at 120, 40 at
 120; two to four refreshes, no generated pictures, no Frame Warp) each picture stands for so many refreshes, the clock is a thousandth shorter than they
 are, and one picture waits for its turn at the most (`vblanks.rs`, from Tequila's; `LARP_VSYNC_HOLD=0`: no). `LARP_SMOOTH_FRAME_PACING=1` leaves at least three
 quarters of a frame between two ticks after a late one; off, as in Tequila. With `pause_idle`, a game paused and untouched for that long makes five frames a second until somebody
