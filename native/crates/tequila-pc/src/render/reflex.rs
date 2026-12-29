@@ -295,7 +295,8 @@ fn meant() -> (u8, u32) {
     let refresh = if each == 0 {
         super::refresh::holds()
     } else {
-        policy == Holder::Auto && streamline && dlss && !paced && (super::refresh::interval() != 0 || super::refresh::holds())
+        // (A `pace` does not count: with 2x generation the hold of our own is as good as without one, and the driver's sleep leaves the card without work.)
+        policy == Holder::Auto && streamline && dlss && !paced && super::refresh::interval() != 0
     };
     let who = if mode == OFF {
         0
