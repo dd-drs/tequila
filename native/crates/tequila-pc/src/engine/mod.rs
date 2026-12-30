@@ -24,6 +24,7 @@ pub mod cutscene_bars;
 pub mod draw_distance;
 mod early;
 pub mod effects;
+mod enginehook_mends;
 mod entity_components;
 mod event_pool;
 mod exit_game;
@@ -238,6 +239,9 @@ pub unsafe fn install(base: usize) -> Result<(), String> {
     unsafe { tree_fade::install(crate::title::BUILD, base) };
     // SAFETY: the same.
     unsafe { tree_reflections::install(crate::title::BUILD, base) };
+    // (Two mends of the title's own code that EngineHook found.)
+    // SAFETY: the same.
+    unsafe { enginehook_mends::install(crate::title::BUILD, base) };
     // (Two ends of the game Darner's players met, kept from happening.)
     record_guard::install(crate::title::BUILD, base);
     record_room::install(crate::title::BUILD, base);

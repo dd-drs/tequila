@@ -311,6 +311,7 @@
 {"name": "LARP_EARLY_DEPTH", "in": "native", "about": "What each row does in this build: - Console add-ons owned (LARP_DLC_OWNED): the store answers that the player owns the title's add-ons, for players who own them on their console (darner_hle xstore.rs; default off). - Early depth test (LARP_EARLY_DEPTH): the base's early depth test of the …"},
 {"name": "LARP_EARLY_DEPTH_RECOVER", "in": "classic", "about": "The switches the translation of a shader reads (LARP_...): part of what a kept translation was made with."},
 {"name": "LARP_EARLY_SENDS_SIGNAL", "in": "classic"},
+{"name": "LARP_EH_MENDS", "in": "native", "about": "Each replaces whole instructions of this build and is left out where the bytes are not the title's (another mend may have been there first). LARP_EH_MENDS=0: none of them", "value": "0"},
 {"name": "LARP_EMBED_ACH_ICONS_DIR", "in": "native", "about": "The achievements page's pictures (src/achievements/pictures.rs), built into the program from a folder outside the repository: LARP_EMBED_ACH_ICONS_DIR, with 1.png to 54.png and background.png, or the same as .jpg."},
 {"name": "LARP_EMIT_DUMP", "in": "classic", "about": "LARP_EMIT_DUMP with --list: every emitted shader as a file."},
 {"name": "LARP_ENDED_VIEW_SWEEP", "in": "classic", "about": "The title slots each published key of a view heap (HostHeap::made_ready, generation << 32 | view index) was made in (LARP_ENDED_VIEW_SWEEP, default on)"},
