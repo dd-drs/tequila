@@ -276,6 +276,7 @@ pub mod key {
     /// [`EffectiveSettings::kills`]).
     pub const LATER_SWITCHES: &[&str] = &[
         "LARP_AMD_FAST_FP",
+        "LARP_CHROMATIC_ABERRATION",
         "LARP_CUBE_ARRAYS",
         "LARP_HAIR_SHADOWS",
         "LARP_HOST_FLOAT",

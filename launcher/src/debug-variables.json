@@ -147,6 +147,7 @@
 {"name": "LARP_CATALOG_MMAP", "in": "classic", "about": "The file at path as a read-only mapping (a private copy when LARP_CATALOG_MMAP=0 or the mapping fails), cut at valid_len.", "value": "0"},
 {"name": "LARP_CBV_PAD", "in": "native", "about": "(From Tequila's crates/larp-gpu/src/draw.rs, GPL-3.0-or-later.) LARP_CBV_PAD=0: they are read as they lie.", "value": "0"},
 {"name": "LARP_CHILD_GUARD", "in": "native+classic", "about": "Adapted from larp-more-better v0.6.3 (GPL-3.0-or-later): guards freed composite child entities against null-vtable dereferences (LARP_CHILD_GUARD=0 disables).", "value": "0"},
+{"name": "LARP_CHROMATIC_ABERRATION", "in": "classic", "about": "LARP_CHROMATIC_ABERRATION=0 takes chromatic aberration out of the lens of binoculars and scopes and out of the blurs under menus (unset: as the title has it).", "value": "0"},
 {"name": "LARP_CLAMP_REUSE", "in": "classic", "about": "LARP_CLAMP_REUSE=1 (opt-in): dispatches of one list that read the same record run from the parts bound_split made for the first of them, as long as nothing recorded in between can have changed the record (HostList::split_record): no second clamp, and no second wait for all compute work before it.", "value": "1"},
 {"name": "LARP_CLASSIFIER_UINT", "in": "classic", "about": "The switches the translation of a shader reads (LARP_...): part of what a kept translation was made with."},
 {"name": "LARP_CLZERO_STATS", "in": "native+classic", "about": "Capture, tracing and runtime diagnostics."},
